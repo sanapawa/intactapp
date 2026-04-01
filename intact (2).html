@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>INTACT - AI Health Insurance Companion</title>
+  <link rel="stylesheet" href="intact.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo-container">
+        <img src="/logo.png" alt="INTACT" class="splash-logo">
+      </div>
+      <div class="splash-text">
+        <span class="splash-brand">INTACT</span>
+        <span class="splash-tagline">Health, kept INTACT.</span>
+      </div>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="/logo.png" alt="INTACT" class="header-logo">
+        <div class="header-text">
+          <span class="header-title">INTACT</span>
+          <span class="header-subtitle">Health Insurance AI</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="header-demo-text">Interactive Demo</span>
+        <span class="header-cta">Try it now</span>
+      </div>
+    </header>
+
+    <!-- Phone Frame -->
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      
+      <div class="phone-content">
+        <!-- Screen Container -->
+        <div class="screen-container">
+          
+          <!-- HOME SCREEN -->
+          <div class="screen active" id="screen-home">
+            <div class="screen-scroll">
+              <div class="home-header">
+                <div class="home-brand">
+                  <img src="/logo.png" alt="INTACT" class="home-logo">
+                  <span class="home-brand-text">INTACT</span>
+                </div>
+                <div class="home-greeting">
+                  <h1>Hi Sana</h1>
+                  <p>Your health cover, simplified</p>
+                </div>
+              </div>
+
+              <!-- Hero Policy Card -->
+              <div class="policy-card">
+                <div class="policy-card-header">
+                  <div class="policy-icon">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                  </div>
+                  <span class="policy-status">Active</span>
+                </div>
+                <h3 class="policy-name">HDFC Ergo Health</h3>
+                <div class="policy-coverage">
+                  <span class="coverage-label">Coverage</span>
+                  <span class="coverage-amount">&#8377;5,00,000</span>
+                </div>
+                <button class="policy-cta" onclick="navigateTo('claim-flow')">
+                  Start a Claim
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="section">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="quick-actions">
+                  <button class="action-card" onclick="navigateTo('claim-flow')">
+                    <div class="action-icon blue">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                    </div>
+                    <span>File Claim</span>
+                  </button>
+                  <button class="action-card" onclick="navigateTo('document-scanner')">
+                    <div class="action-icon green">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                      </svg>
+                    </div>
+                    <span>Upload Docs</span>
+                  </button>
+                  <button class="action-card" onclick="navigateTo('claim-status')">
+                    <div class="action-icon purple">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                      </svg>
+                    </div>
+                    <span>Track Claim</span>
+                  </button>
+                  <button class="action-card" onclick="navigateTo('ai-chat')">
+                    <div class="action-icon orange">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                      </svg>
+                    </div>
+                    <span>Ask AI</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Assistant Card -->
+              <div class="ai-card" onclick="navigateTo('ai-chat')">
+                <div class="ai-card-icon">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                  </svg>
+                </div>
+                <div class="ai-card-content">
+                  <p class="ai-question">"Am I covered for knee surgery?"</p>
+                  <span class="ai-cta">Ask INTACT AI</span>
+                </div>
+                <svg class="ai-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+              <!-- Claim Status Tracker -->
+              <div class="section">
+                <h2 class="section-title">Recent Claim</h2>
+                <div class="status-tracker" onclick="navigateTo('claim-status')">
+                  <div class="status-header">
+                    <span class="status-id">CLM-2024-1847</span>
+                    <span class="status-badge">In Progress</span>
+                  </div>
+                  <div class="status-steps">
+                    <div class="status-step completed">
+                      <div class="step-dot"></div>
+                      <span>Submitted</span>
+                    </div>
+                    <div class="status-step active">
+                      <div class="step-dot"></div>
+                      <span>Under Review</span>
+                    </div>
+                    <div class="status-step">
+                      <div class="step-dot"></div>
+                      <span>Approved</span>
+                    </div>
+                    <div class="status-step">
+                      <div class="step-dot"></div>
+                      <span>Paid</span>
+                    </div>
+                  </div>
+                  <div class="status-progress">
+                    <div class="progress-bar" style="width: 50%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI CHAT SCREEN -->
+          <div class="screen" id="screen-ai-chat">
+            <div class="chat-header">
+              <button class="back-btn" onclick="navigateTo('home')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <img src="/logo.png" alt="INTACT" class="chat-logo">
+              <div class="chat-title-group">
+                <span class="chat-title">INTACT AI</span>
+                <span class="chat-subtitle">Always here to help</span>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="message ai">
+                <div class="message-bubble">
+                  Hi Sana! I'm your INTACT assistant. How can I help you today?
+                </div>
+              </div>
+            </div>
+            <div class="chat-suggestions">
+              <button class="suggestion" onclick="sendMessage('Is my surgery covered?')">Is my surgery covered?</button>
+              <button class="suggestion" onclick="sendMessage('What documents do I need?')">What documents do I need?</button>
+              <button class="suggestion" onclick="sendMessage('Explain my room rent limit')">Explain my room rent limit</button>
+            </div>
+            <div class="chat-input-container">
+              <button class="chat-action-btn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                </svg>
+              </button>
+              <input type="text" class="chat-input" id="chat-input" placeholder="Ask anything about your policy...">
+              <button class="chat-action-btn mic">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                </svg>
+              </button>
+              <button class="send-btn" onclick="sendUserMessage()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- CLAIM FLOW SCREEN -->
+          <div class="screen" id="screen-claim-flow">
+            <div class="flow-header">
+              <button class="back-btn" onclick="navigateTo('home')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <span class="flow-title">File a Claim</span>
+              <div class="flow-step-indicator">Step <span id="current-step">1</span>/4</div>
+            </div>
+            <div class="flow-progress">
+              <div class="flow-progress-bar" id="flow-progress-bar" style="width: 25%"></div>
+            </div>
+            <div class="flow-content">
+              <!-- Step 1: Hospital -->
+              <div class="flow-step active" id="flow-step-1">
+                <h2>Select Hospital</h2>
+                <p class="flow-helper">Choose the hospital where you received treatment</p>
+                <div class="input-group">
+                  <input type="text" class="form-input" placeholder="Search hospitals...">
+                </div>
+                <div class="hospital-list">
+                  <div class="hospital-item" onclick="selectHospital(this)">
+                    <div class="hospital-info">
+                      <span class="hospital-name">Apollo Hospitals</span>
+                      <span class="hospital-address">Jubilee Hills, Hyderabad</span>
+                    </div>
+                    <span class="hospital-tag">Cashless</span>
+                  </div>
+                  <div class="hospital-item" onclick="selectHospital(this)">
+                    <div class="hospital-info">
+                      <span class="hospital-name">Max Healthcare</span>
+                      <span class="hospital-address">Saket, New Delhi</span>
+                    </div>
+                    <span class="hospital-tag">Cashless</span>
+                  </div>
+                  <div class="hospital-item" onclick="selectHospital(this)">
+                    <div class="hospital-info">
+                      <span class="hospital-name">Fortis Hospital</span>
+                      <span class="hospital-address">Bannerghatta, Bangalore</span>
+                    </div>
+                    <span class="hospital-tag">Cashless</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Step 2: Documents -->
+              <div class="flow-step" id="flow-step-2">
+                <h2>Upload Documents</h2>
+                <p class="flow-helper">We've pre-filled most details for you</p>
+                <div class="doc-upload-area">
+                  <div class="upload-icon">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                    </svg>
+                  </div>
+                  <span>Tap to upload or take photo</span>
+                </div>
+                <div class="doc-list">
+                  <div class="doc-item uploaded">
+                    <div class="doc-icon">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                    </div>
+                    <div class="doc-info">
+                      <span class="doc-name">Hospital Bill</span>
+                      <span class="doc-status">Uploaded</span>
+                    </div>
+                    <svg class="doc-check" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </div>
+                  <div class="doc-item pending">
+                    <div class="doc-icon">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                    </div>
+                    <div class="doc-info">
+                      <span class="doc-name">Discharge Summary</span>
+                      <span class="doc-status pending">Required</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Step 3: Review -->
+              <div class="flow-step" id="flow-step-3">
+                <h2>Review Details</h2>
+                <p class="flow-helper">Please verify your claim information</p>
+                <div class="review-card">
+                  <div class="review-row">
+                    <span class="review-label">Hospital</span>
+                    <span class="review-value">Apollo Hospitals</span>
+                  </div>
+                  <div class="review-row">
+                    <span class="review-label">Claim Type</span>
+                    <span class="review-value">Cashless</span>
+                  </div>
+                  <div class="review-row">
+                    <span class="review-label">Admission Date</span>
+                    <span class="review-value">March 15, 2024</span>
+                  </div>
+                  <div class="review-row">
+                    <span class="review-label">Estimated Amount</span>
+                    <span class="review-value highlight">&#8377;45,000</span>
+                  </div>
+                </div>
+                <div class="ai-tip">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span>Your policy covers this treatment fully. No co-pay required.</span>
+                </div>
+              </div>
+              <!-- Step 4: Submit -->
+              <div class="flow-step" id="flow-step-4">
+                <div class="success-icon">
+                  <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <h2>Claim Submitted!</h2>
+                <p class="flow-helper">Your claim ID is CLM-2024-1848</p>
+                <div class="success-info">
+                  <p>We'll notify you within 24-48 hours about the approval status.</p>
+                </div>
+              </div>
+            </div>
+            <div class="flow-footer">
+              <button class="btn-secondary" id="flow-back-btn" onclick="previousStep()" style="display: none;">Back</button>
+              <button class="btn-primary" id="flow-next-btn" onclick="nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <!-- DOCUMENT SCANNER SCREEN -->
+          <div class="screen" id="screen-document-scanner">
+            <div class="scanner-header">
+              <button class="back-btn" onclick="navigateTo('home')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <span class="scanner-title">Scan Documents</span>
+            </div>
+            <div class="scanner-area">
+              <div class="scanner-frame">
+                <div class="scanner-corner tl"></div>
+                <div class="scanner-corner tr"></div>
+                <div class="scanner-corner bl"></div>
+                <div class="scanner-corner br"></div>
+                <div class="scanner-hint">Position document within frame</div>
+              </div>
+            </div>
+            <div class="scanner-status">
+              <span class="status-dot"></span>
+              <span>Ready to scan</span>
+            </div>
+            <div class="scanner-controls">
+              <button class="scanner-btn secondary">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </button>
+              <button class="scanner-btn primary" onclick="simulateScan()">
+                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </button>
+              <button class="scanner-btn secondary">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="scanned-docs">
+              <h3>Scanned Documents</h3>
+              <div class="scanned-list" id="scanned-list">
+                <div class="empty-state">No documents scanned yet</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CLAIM STATUS SCREEN -->
+          <div class="screen" id="screen-claim-status">
+            <div class="status-screen-header">
+              <button class="back-btn" onclick="navigateTo('home')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <span class="status-screen-title">Claim Status</span>
+            </div>
+            <div class="screen-scroll">
+              <div class="claim-info-card">
+                <div class="claim-info-header">
+                  <span class="claim-id">CLM-2024-1847</span>
+                  <span class="claim-badge in-progress">In Progress</span>
+                </div>
+                <div class="claim-info-row">
+                  <span>Hospital</span>
+                  <span>Apollo Hospitals</span>
+                </div>
+                <div class="claim-info-row">
+                  <span>Amount</span>
+                  <span class="amount">&#8377;45,000</span>
+                </div>
+              </div>
+
+              <div class="timeline">
+                <div class="timeline-item completed">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-title">Request Submitted</span>
+                      <span class="timeline-time">Mar 15, 10:30 AM</span>
+                    </div>
+                    <p class="timeline-desc">Your claim has been received and logged.</p>
+                  </div>
+                </div>
+                <div class="timeline-item active">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-title">Under Review</span>
+                      <span class="timeline-time">Mar 16, 2:15 PM</span>
+                    </div>
+                    <p class="timeline-desc">Currently with insurer. Usually takes 2-3 days.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-title">Approved</span>
+                    </div>
+                    <p class="timeline-desc">Pending</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-title">Amount Paid</span>
+                    </div>
+                    <p class="timeline-desc">Pending</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="help-card">
+                <div class="help-icon">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div class="help-content">
+                  <span class="help-title">Need help?</span>
+                  <span class="help-desc">Ask INTACT AI about your claim status</span>
+                </div>
+                <button class="help-btn" onclick="navigateTo('ai-chat')">Ask AI</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- POLICY EXPLAINER SCREEN -->
+          <div class="screen" id="screen-policy">
+            <div class="policy-screen-header">
+              <button class="back-btn" onclick="navigateTo('home')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <span class="policy-screen-title">Your Policy</span>
+            </div>
+            <div class="screen-scroll">
+              <div class="policy-overview">
+                <h2>HDFC Ergo Health</h2>
+                <p>Coverage: &#8377;5,00,000</p>
+              </div>
+
+              <div class="policy-section" onclick="togglePolicy(this)">
+                <div class="policy-section-header">
+                  <div class="policy-section-title">
+                    <span class="policy-section-icon">&#127973;</span>
+                    <span>Room Rent Limit</span>
+                  </div>
+                  <span class="policy-value">&#8377;3,000/day</span>
+                </div>
+                <div class="policy-explanation">
+                  <p>If your room costs &#8377;4,000/day, you'll pay the extra &#8377;1,000/day yourself.</p>
+                  <div class="tip-box">
+                    <strong>Tip:</strong> Choose a room within &#8377;3,000/day to avoid extra costs.
+                  </div>
+                </div>
+              </div>
+
+              <div class="policy-section" onclick="togglePolicy(this)">
+                <div class="policy-section-header">
+                  <div class="policy-section-title">
+                    <span class="policy-section-icon">&#128138;</span>
+                    <span>Co-payment</span>
+                  </div>
+                  <span class="policy-value">10%</span>
+                </div>
+                <div class="policy-explanation">
+                  <p>For every claim, you pay 10% of the bill amount. On a &#8377;50,000 bill, you'll pay &#8377;5,000.</p>
+                </div>
+              </div>
+
+              <div class="policy-section" onclick="togglePolicy(this)">
+                <div class="policy-section-header">
+                  <div class="policy-section-title">
+                    <span class="policy-section-icon">&#128336;</span>
+                    <span>Waiting Period</span>
+                  </div>
+                  <span class="policy-value">30-90 days</span>
+                </div>
+                <div class="policy-explanation">
+                  <p>Some treatments have a waiting period before they're covered. Pre-existing conditions: 2-4 years.</p>
+                </div>
+              </div>
+
+              <div class="policy-section" onclick="togglePolicy(this)">
+                <div class="policy-section-header">
+                  <div class="policy-section-title">
+                    <span class="policy-section-icon">&#10060;</span>
+                    <span>Not Covered</span>
+                  </div>
+                  <span class="policy-value">See list</span>
+                </div>
+                <div class="policy-explanation">
+                  <ul>
+                    <li>Cosmetic procedures</li>
+                    <li>Self-inflicted injuries</li>
+                    <li>Dental treatments (unless accident)</li>
+                    <li>Spectacles and contact lenses</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROFILE SCREEN -->
+          <div class="screen" id="screen-profile">
+            <div class="profile-header">
+              <div class="profile-avatar">S</div>
+              <div class="profile-info">
+                <h2>Sana Pawa</h2>
+                <p>sana@email.com</p>
+              </div>
+            </div>
+            <div class="screen-scroll">
+              <div class="profile-menu">
+                <button class="menu-item" onclick="navigateTo('policy')">
+                  <span>My Policies</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="menu-item">
+                  <span>Family Members</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="menu-item">
+                  <span>Payment History</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="menu-item">
+                  <span>Download Card</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="menu-item">
+                  <span>Help & Support</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="menu-item">
+                  <span>Settings</span>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+          <button class="nav-item active" onclick="navigateTo('home')" data-screen="home">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" onclick="navigateTo('claim-status')" data-screen="claim-status">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Claims</span>
+          </button>
+          <button class="nav-item" onclick="navigateTo('ai-chat')" data-screen="ai-chat">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <span>AI Chat</span>
+          </button>
+          <button class="nav-item" onclick="navigateTo('profile')" data-screen="profile">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="phone-home-indicator"></div>
+    </div>
+  </div>
+
+  <script src="intact.js"></script>
+</body>
+</html>
